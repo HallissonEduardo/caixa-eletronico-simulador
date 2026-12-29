@@ -5,7 +5,7 @@ Simulador de caixa eletrônico (ATM) com interface gráfica, pensado para rodar 
 - **O que faz:** autenticação por conta e senha, saque, depósito, transferência entre contas, extrato e emissão de comprovantes `.txt`. Encerra a sessão após 30 segundos de inatividade.
 - **Com o que foi feito:** Python 3, Tkinter e JSON para persistência. Som das teclas via `canberra-gtk-play` (Linux).
 - **Por que foi construído:** trabalho acadêmico que serve como aplicação principal de uma remasterização customizada do Ubuntu 26 LTS, simulando um terminal de autoatendimento bancário.
-  [Download da ISO](https://drive.google.com/drive/folders/1uvSzPTsW___l3kGXn5YfClX2yKXkoyHY?usp=sharing)
+  [Download da ISO](https://hallissoneduardo.github.io/caixa-eletronico-simulador/)
 
 ## Instruções de instalação
 
