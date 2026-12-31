@@ -1,3 +1,19 @@
+
+
+
+
+
+
+
+
+
+# ADICIONAR TIPAGEM NO PROJETO. TRABALHAR A ABSTRACAO
+
+
+
+
+
+
 import tkinter as tk
 from config import APP_BG_COLOR
 from models.account import AccountManager
@@ -16,34 +32,39 @@ class BancoApp(tk.Tk):
         o cronômetro de segurança e o fluxo de navegação do sistema.
     """
 
+
     def __init__(self):
         super().__init__()
         
         self.title("ByteBank")
         self.configure(bg=APP_BG_COLOR)
         
-        # --- 1. Inicialização do Banco de Dados Real ---
-        self.db = AccountManager() 
+
+        self.db = AccountManager()  #  Inicialização do Banco de Dados Real
         
-        # --- 2. Container Principal ---
+        #Container Principal
         self.container = tk.Frame(self, bg=APP_BG_COLOR)
         self.container.pack(expand=True, fill="both")
         
         self.tela_atual = None
         self.timer_inatividade = None # Guarda a referência do cronômetro de 30s
 
-        # --- 3. Vigia de Inatividade (Global) ---
+
         # Qualquer clique de mouse ou tecla pressionada chama o reset do cronômetro
         self.bind_all("<Any-ButtonPress>", self.resetar_cronometro)
         self.bind_all("<Any-KeyPress>", self.resetar_cronometro)
         
-        # --- 4. Ativação do Kiosk Mode Inteligente ---
+        # ---  Ativação do Kiosk Mode Inteligente ---
         self.after(100, lambda: self.attributes('-fullscreen', True))
         self.protocol("WM_DELETE_WINDOW", self.bloquear_saida)
         self.bind("<Escape>", lambda event: "break")
 
-        # Inicializa o Caixa na Tela de Login
-        self.show_login()
+
+
+
+        self.show_login()   # Inicializa o Caixa na Tela de Login
+
+
 
     def iniciar_cronometro(self):
 
@@ -53,7 +74,10 @@ class BancoApp(tk.Tk):
 
         self.parar_cronometro()
         # Se passar 30 segundos sem interrupção, desloga o usuário
-        self.timer_inatividade = self.after(30000, self.encerrar_sessao_por_timeout)
+        self.timer_inatividade = self.after(30000,
+                                            self.encerrar_sessao_por_timeout
+
+                                            )
 
     def parar_cronometro(self):
 
@@ -65,6 +89,8 @@ class BancoApp(tk.Tk):
             self.after_cancel(self.timer_inatividade)
             self.timer_inatividade = None
 
+
+
     def resetar_cronometro(self, event=None):
 
         """
@@ -74,6 +100,8 @@ class BancoApp(tk.Tk):
         if self.tela_atual and not isinstance(self.tela_atual, LoginScreen):
             self.iniciar_cronometro()
 
+
+
     def encerrar_sessao_por_timeout(self):
 
         """
@@ -82,6 +110,8 @@ class BancoApp(tk.Tk):
 
         if self.tela_atual and not isinstance(self.tela_atual, LoginScreen):
             self.show_login()
+
+
 
     def mudar_tela(self, classe_tela, *args):
 
@@ -115,19 +145,24 @@ class BancoApp(tk.Tk):
         self.iniciar_cronometro()
 
 
+
     def show_deposito(self, conta):
 
         self.mudar_tela(DepositoScreen, conta)
         self.iniciar_cronometro()
+
 
     def show_extrato(self, conta):
 
         self.mudar_tela(ExtratoScreen, conta)
         self.iniciar_cronometro()
 
+
     def show_transferencia(self, conta):
         self.mudar_tela(TransferenciaScreen, conta)
         self.iniciar_cronometro()
+
+
 
     def bloquear_saida(self):
         pass

@@ -13,7 +13,7 @@ APP_BG_COLOR = "#ffffff"       # Fundo Branco Puro
 APP_FG_COLOR = "#262626"       # Texto Escuro para contraste
 
 # Identidade Visual - Baseada no Santander (Light Mode)
-PRIMARY_COLOR = "#ec0000"      # Vermelho Santander
+PRIMARY_COLOR = "#ec0000"      # Vermelho
 SECONDARY_COLOR = "#f4f4f4"    # Cinza claro para painéis e cartões
 ACCENT_COLOR = "#ec0000"       # Vermelho para destaques
 ERROR_COLOR = "#b00020"        # Vermelho escuro para erros

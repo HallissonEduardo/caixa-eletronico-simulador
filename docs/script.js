@@ -18,22 +18,28 @@ function initCarousel() {
   let currentIndex = 0;
   const totalSlides = slides.length;
 
+
+
   // Controle de arraste (mouse e toque via Pointer Events)
   let isDragging = false;
   let startX = 0;
   let deltaX = 0;
   const DRAG_THRESHOLD = 50; // Distância mínima em px para trocar de slide
 
+
   const updateCarousel = () => {
     track.style.transform = `translateX(-${currentIndex * 100}%)`;
     counter.textContent = `${currentIndex + 1} / ${totalSlides}`;
 
     dots.forEach((dot, index) => {
+
       const active = index === currentIndex;
       dot.classList.toggle("is-active", active);
       dot.setAttribute("aria-selected", String(active));
     });
   };
+
+
 
   const goToSlide = (index) => {
     // Loop contínuo entre a primeira e a última imagem
@@ -55,6 +61,7 @@ function initCarousel() {
     });
   });
 
+
   // Navegação pelas setas do teclado
   document.addEventListener("keydown", (event) => {
     const tagAtiva = document.activeElement?.tagName;
@@ -69,6 +76,7 @@ function initCarousel() {
 
   // Início do arraste com mouse ou dedo
   viewport.addEventListener("pointerdown", (event) => {
+
     // Ignora cliques diretamente nos botões de seta
     if (event.target.closest(".carousel__arrow")) return;
 
@@ -80,6 +88,7 @@ function initCarousel() {
     viewport.setPointerCapture(event.pointerId);
   });
 
+
   // Movimento durante o arraste
   viewport.addEventListener("pointermove", (event) => {
     if (!isDragging) return;
@@ -89,6 +98,7 @@ function initCarousel() {
     track.style.transform = `translateX(${baseOffset + deltaX}px)`;
   });
 
+
   // Finalização do arraste
   const finishDrag = (event) => {
     if (!isDragging) return;
@@ -97,9 +107,11 @@ function initCarousel() {
     viewport.classList.remove("is-dragging");
     track.classList.remove("is-dragging");
 
+
     if (viewport.hasPointerCapture(event.pointerId)) {
       viewport.releasePointerCapture(event.pointerId);
     }
+
 
     if (deltaX <= -DRAG_THRESHOLD) {
       goToSlide(currentIndex + 1);

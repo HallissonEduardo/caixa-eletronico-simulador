@@ -30,13 +30,18 @@ class Account:
         return self.senha == senha_digitada
 
     def gerar_recibo_txt(self, tipo, valor, detalhes_extras=""):
-        """Simula a impressão física de um comprovante do ATM"""
+
+        """
+            Simula a impressão física de um comprovante do ATM
+        """
+
         os.makedirs("data/recibos", exist_ok=True)
         timestamp_arq = datetime.now().strftime("%Y%m%d_%H%M%S")
         timestamp_recibo = datetime.now().strftime("%d/%m/%Y %H:%M:%S")
         
         nome_arquivo = f"data/recibos/comprovante_{tipo}_{timestamp_arq}.txt"
         
+
         with open(nome_arquivo, "w", encoding="utf-8") as f:
             f.write("========================================\n")
             f.write("               ByteBank                 \n")
@@ -54,6 +59,7 @@ class Account:
             f.write(f" TXT ID:   {timestamp_arq}\n")
             f.write("========================================\n")
 
+
     def sacar(self, valor):
         if valor <= 0: return False, "Valor inválido"
         if valor > self.saldo: return False, "Saldo insuficiente"
@@ -64,7 +70,9 @@ class Account:
         self.gerar_recibo_txt("saque", valor)
         return True, f"Saque de R$ {valor:.2f} realizado."
 
+
     def depositar(self, valor):
+
         if valor <= 0: return False, "Valor inválido"
         
         saldo_antigo = self.saldo
